@@ -48,10 +48,18 @@ td:nth-child(2){width:57%}
 nav,footer{margin-top:14px}
 nav button{padding:5px 12px}
 a{color:inherit}
+.star{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;background:#202933;color:white;border-radius:8px;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap}
+.star:hover{background:#354353}
+.star:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+@media(max-width:800px){#stamp{order:1;flex-basis:100%;text-align:center}}
+@media(max-width:360px){.star{padding:10px 8px;font-size:12px}.brand{gap:5px;font-size:15px}}
 @media(max-width:600px){main{margin:12px auto}#bars{grid-template-columns:repeat(9,1fr)}.stack{height:56px}section{padding:12px}.tools input{flex-basis:100%}select{max-width:48%;flex:1}td:nth-child(2){width:auto}td,th{padding:9px 4px}.name{display:none}.brand small{display:none}}
 </style>
 <main>
-<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h5l4-12 6 22 5-18 3 8h5"/><circle cx="2" cy="17" r="1"/><circle cx="30" cy="17" r="1"/></svg>ISCAS 2027 <small>Unofficial</small></div><small id="stamp"></small></header>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h5l4-12 6 22 5-18 3 8h5"/><circle cx="2" cy="17" r="1"/><circle cx="30" cy="17" r="1"/></svg>ISCAS 2027 <small>Unofficial</small></div><small id="stamp"></small>
+<a class="star" href="https://github.com/yansumm/iscas-status" target="_blank" rel="noopener noreferrer" title="Open yansumm/iscas-status and click Star">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#ffd45a"><path d="m12 1.6 3.2 6.6 7.3 1-5.3 5.2 1.3 7.3-6.5-3.5-6.5 3.5 1.3-7.3-5.3-5.2 7.3-1z"/></svg>Star on GitHub</a>
+</header>
 <h1>Paper status</h1>
 <p id="note"></p>
 <section>

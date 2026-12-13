@@ -18,6 +18,10 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
         page.set_viewport_size(dict(width=width, height=850))
         page.goto(Path("index.html").resolve().as_uri())
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        star = page.get_by_role("link", name="Star on GitHub")
+        assert star.is_visible()
+        assert star.get_attribute("href") == "https://github.com/yansumm/iscas-status"
+        assert star.get_attribute("target") == "_blank"
         assert page.locator("#bars button").count() == 17
         page.click("#next")
         assert page.inner_text("#range").startswith("9")
