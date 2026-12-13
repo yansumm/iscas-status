@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISCAS 2027 · Paper status</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:var(--foreground,#172739);--dim:var(--muted-foreground,#677587);--line:var(--border,#dfe5eb);--sheet:var(--card,white);--sea:#098677;--blue:#5473da}
+body{margin:0;color:var(--ink);font:14px/1.5 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:26px auto}
+header,.row,nav,.tools,.brand,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,nav{justify-content:space-between}
+.brand{font-size:16px;font-weight:750;letter-spacing:-.4px}
+svg{color:var(--sea)}
+small,footer,nav,.key{color:var(--dim);font-size:12px}
+#stamp{color:#875010;background:#fff2d9;padding:4px 10px;border-radius:6px;font-weight:650}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px;line-height:1.18;margin:28px 0 6px}
+p{margin:0 0 22px;color:var(--dim)}
+section{border:1px solid var(--line);border-radius:var(--radius,14px);padding:16px;margin-bottom:24px}
+strong{font-size:22px;letter-spacing:-.6px}
+.key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--sea)}
+.key span+span i,.poster{background:var(--blue)}
+button,input,select{background:var(--sheet);border:1px solid var(--line);border-radius:7px;color:inherit;padding:8px 11px;font:inherit;min-width:0}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--sea)}
+button:disabled{opacity:.42;cursor:default}
+#bars{display:grid;grid-template-columns:repeat(17,1fr);gap:3px;margin:14px 0 8px}
+#bars button{display:flex;align-items:center;flex-direction:column;padding:4px 0;font-size:12px;gap:4px;border-color:transparent;background:transparent}
+#bars button:hover,#bars [aria-pressed=true]{border-color:var(--sea);background:#09867712}
+.stack{height:97px;width:65%;max-width:32px;display:flex;flex-direction:column;justify-content:end;border-bottom:2px solid var(--line)}
+.stack i{display:block;border-radius:3px 3px 0 0}
+.lecture{background:var(--sea)}
+#bars b{font-weight:600}
+#bars span{color:var(--dim)}
+.tools{gap:8px;margin:12px 0}
+input{flex:1;min-width:130px}
+select{max-width:36%}
+h2{font-size:18px;margin:0}
+#reset{border:0;color:var(--sea);font-weight:600;padding:5px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--dim);font-weight:550}
+th button{border:0;padding:0;background:transparent}
+td:first-child{font:600 13px var(--font-mono,monospace)}
+td:nth-child(2){width:57%}
+.tag{font-size:12px;display:inline-block;border-radius:5px;padding:2px 8px;color:#006c60;background:#dff5ef}
+.Poster{color:#324ea4;background:#e9eeff}
+nav,footer{margin-top:14px}
+nav button{padding:5px 12px}
+a{color:inherit}
+@media(max-width:600px){main{margin:12px auto}#bars{grid-template-columns:repeat(9,1fr)}.stack{height:56px}section{padding:12px}.tools input{flex-basis:100%}select{max-width:48%;flex:1}td:nth-child(2){width:auto}td,th{padding:9px 4px}.name{display:none}.brand small{display:none}}
+</style>
+<main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h5l4-12 6 22 5-18 3 8h5"/><circle cx="2" cy="17" r="1"/><circle cx="30" cy="17" r="1"/></svg>ISCAS 2027 <small>Unofficial</small></div><small id="stamp"></small></header>
+<h1>Paper status</h1>
+<p id="note"></p>
+<section>
+<div class="row"><div><strong id="total"></strong> papers · 17 tracks listed</div><div class="key" id="legend"></div></div>
+<div id="bars" aria-label="Filter by track"></div>
+<small>Choose a track to filter. A dash means no records in this snapshot.</small>
+</section>
+<div class="row"><h2 id="count" aria-live="polite"></h2><button id="reset">Reset filters</button></div>
+<div class="tools">
+<input type="search" id="query" aria-label="Search paper ID or subtrack" placeholder="Search paper ID or subtrack">
+<select id="track" aria-label="Track"><option value="">All tracks</option></select>
+<select id="format" aria-label="Presentation"><option value="">All formats</option><option>Lecture</option><option>Poster</option></select>
+</div>
+<table><thead><tr><th aria-sort="ascending"><button id="sort">Paper ID ↑</button></th><th>Track</th><th>Format</th></tr></thead><tbody></tbody></table>
+<nav><span id="range"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></nav>
+<footer>Missing entries do not imply rejection. Confirm decisions with the conference. · <a href="https://epapers2.org/iscas2027/ESR/reviewer_signup.php">Track list</a></footer>
+</main>
+<script id="dataset" type="application/json">{"label": "Accepted records snapshot \u00b7 2026-12-13 17:47 CST", "rows": [["1017", "10.2", "Lecture"], ["1125", "10.11", "Lecture"], ["1142", "15.3", "Lecture"], ["1151", "10.1", "Poster"], ["1181", "15.6", "Lecture"], ["1255", "15.1", "Poster"], ["1269", "10.8", "Poster"], ["1321", "10.4", "Poster"], ["1350", "15.7", "Lecture"], ["1424", "15.7", "Poster"], ["1505", "10.5", "Poster"], ["1509", "10.9", "Poster"], ["1555", "10.3", "Lecture"], ["1651", "10.7", "Lecture"], ["1691", "15.3", "Poster"], ["1705", "15.5", "Poster"], ["1713", "15.7", "Lecture"], ["1765", "10.2", "Lecture"], ["1917", "10.6", "Lecture"], ["2036", "10.8", "Lecture"], ["2050", "10.9", "Poster"], ["2068", "10.8", "Lecture"], ["2094", "10.11", "Poster"], ["2126", "10.9", "Poster"], ["2135", "10.6", "Poster"], ["2150", "10.10", "Lecture"], ["2193", "10.4", "Poster"], ["2204", "10.8", "Poster"], ["2253", "10.10", "Poster"], ["2284", "15.6", "Lecture"], ["2327", "10.2", "Lecture"], ["2343", "10.8", "Lecture"], ["2413", "15.3", "Lecture"], ["2431", "10.6", "Poster"], ["2477", "15.3", "Lecture"], ["2500", "15.6", "Lecture"], ["2538", "15.4", "Lecture"], ["2542", "15.7", "Lecture"], ["2622", "10.9", "Poster"], ["2623", "10.8", "Poster"], ["2655", "10.1", "Poster"], ["2710", "10.3", "Lecture"], ["2791", "15.9", "Poster"], ["2813", "10.12", "Lecture"], ["2819", "10.3", "Poster"], ["2849", "10.10", "Poster"], ["2864", "15.9", "Poster"], ["2923", "10.11", "Lecture"], ["2935", "15.7", "Lecture"], ["2950", "10.10", "Lecture"], ["2977", "10.5", "Poster"], ["3018", "10.10", "Lecture"], ["3034", "10.6", "Poster"], ["3035", "10.4", "Poster"], ["3056", "16.11", "Lecture"], ["3072", "16.11", "Lecture"], ["3078", "16.11", "Lecture"], ["3120", "15.1", "Poster"], ["3155", "16.12", "Lecture"], ["3157", "15.6", "Lecture"], ["3239", "10.6", "Poster"], ["3263", "10.8", "Poster"], ["3308", "16.11", "Lecture"], ["3314", "10.10", "Poster"], ["3323", "10.8", "Poster"], ["3328", "15.7", "Poster"], ["3348", "10.10", "Lecture"], ["3352", "15.1", "Poster"], ["3395", "15.3", "Poster"], ["3411", "10.12", "Poster"], ["3431", "10.6", "Lecture"], ["3465", "10.1", "Poster"], ["3468", "15.2", "Poster"], ["3505", "10.4", "Lecture"], ["3525", "10.10", "Poster"], ["3530", "10.6", "Poster"], ["3544", "10.10", "Poster"], ["3596", "10.8", "Lecture"], ["3597", "15.3", "Poster"], ["3652", "10.10", "Poster"], ["3658", "15.7", "Lecture"], ["3675", "16.11", "Lecture"], ["3683", "10.10", "Poster"], ["3707", "10.10", "Poster"], ["3805", "10.11", "Lecture"], ["3834", "10.1", "Poster"], ["3868", "15.9", "Poster"], ["3881", "10.9", "Poster"], ["3894", "15.4", "Lecture"], ["3908", "10.1", "Lecture"], ["3968", "15.6", "Poster"], ["3972", "10.12", "Lecture"], ["3986", "10.8", "Poster"], ["4003", "15.2", "Poster"], ["4007", "15.2", "Poster"], ["4022", "10.10", "Lecture"], ["4025", "10.1", "Poster"], ["4059", "10.1", "Lecture"], ["4093", "10.1", "Lecture"], ["4107", "10.10", "Poster"], ["4192", "10.8", "Poster"], ["4201", "15.6", "Poster"]]}</script>
+<script>
+const names=['Analog & Mixed Signal','Digital Integrated Circuits','Communications','Power & Energy','Beyond CMOS','Biomedical','Sensory Circuits','Neural Networks & Neuromorphic Engineering','Nonlinear Circuits','Digital Signal Processing','Visual Signal Processing','Multimedia Systems','CAS Education & Outreach','Machine Learning','CNN-MAC','Special Sessions','Live Demonstrations'];
+const $=s=>document.querySelector(s);
+const track=$('#track'), format=$('#format'), query=$('#query');
+const snapshot=JSON.parse($('#dataset').textContent);
+function demo(){
+  const rows=[];
+  [17,9,12,6,0,14,8,19,5,23,11,16,3,20,8,13,0].forEach((n,i)=>{
+    for(let j=0;j<n;j++) rows.push([String(90001+rows.length), (i+1)+'.'+(1+j%6), (j+i)%5<2?'Lecture':'Poster']);
+  });
+  return rows;
+}
+const rows=snapshot?snapshot.rows:demo();
+$('#stamp').textContent=snapshot?snapshot.label:'Demo data';
+$('#note').textContent=snapshot?'Recorded presentation formats by track.':'Illustrative IDs and counts only. No actual decisions are shown.';
+$('#total').textContent=rows.length;
+const groups=names.map((name,i)=>{
+  track.add(new Option('Track '+(i+1)+' · '+name,i+1));
+  const items=rows.filter(r=>parseInt(r[1])===i+1);
+  return [items.length,items.filter(r=>r[2]==='Lecture').length];
+});
+const peak=Math.max(1,...groups.map(g=>g[0]));
+const lectures=groups.reduce((sum,g)=>sum+g[1],0);
+$('#legend').innerHTML='<span><i></i>Lecture '+lectures+'</span><span><i></i>Poster '+(rows.length-lectures)+'</span>';
+let page=0,dir=1;
+const size=8;
+groups.forEach(([n,l],i)=>{
+  const b=document.createElement('button');
+  b.title='Track '+(i+1)+' · '+names[i]+' · '+l+' lectures, '+(n-l)+' posters';
+  b.setAttribute('aria-label',b.title);
+  b.innerHTML='<b>'+(n||'–')+'</b><div class="stack"><i class="poster" style="height:'+100*(n-l)/peak+'%"></i><i class="lecture" style="height:'+100*l/peak+'%"></i></div><span>'+String(i+1).padStart(2,'0')+'</span>';
+  b.onclick=()=>{track.value=Number(track.value)===i+1?'':String(i+1);refresh()};
+  $('#bars').append(b);
+});
+function refresh(){page=0;render()}
+function render(){
+  const q=query.value.trim();
+  const filtered=rows.filter(([id,t,f])=>
+    (!track.value||parseInt(t)===Number(track.value))&&(!format.value||format.value===f)&&
+    (!q||id.includes(q)||t===q)).sort((a,b)=>dir*(Number(a[0])-Number(b[0])));
+  [...$('#bars').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(Number(track.value)===i+1)));
+  const n=filtered.length,start=page*size;
+  $('#count').textContent=n+(n===1?' paper':' papers')+(track.value?' · Track '+track.value:'');
+  const body=$('tbody');
+  body.replaceChildren();
+  for(const [id,t,f] of filtered.slice(start,start+size)){
+    const row=body.insertRow();
+    row.insertCell().textContent=id;
+    const cell=row.insertCell();
+    cell.textContent=t;
+    const name=document.createElement('span');
+    name.className='name';name.textContent=' · '+names[parseInt(t)-1];cell.append(name);
+    const tag=document.createElement('span');
+    tag.className='tag '+f;tag.textContent=f;row.insertCell().append(tag);
+  }
+  if(!n){const cell=body.insertRow().insertCell();cell.colSpan=3;cell.textContent='No matching records. Try another filter.'}
+  $('#range').textContent=n?(start+1)+'–'+Math.min(start+size,n)+' of '+n:'0 results';
+  $('#prev').disabled=!page;$('#next').disabled=start+size>=n;
+  $('#sort').textContent='Paper ID '+(dir===1?'↑':'↓');
+  $('#sort').parentElement.setAttribute('aria-sort',dir===1?'ascending':'descending');
+}
+track.onchange=format.onchange=query.oninput=refresh;
+$('#reset').onclick=()=>{track.value=format.value=query.value='';dir=1;refresh()};
+$('#sort').onclick=()=>{dir*=-1;refresh()};
+$('#prev').onclick=()=>{page--;render()};
+$('#next').onclick=()=>{page++;render()};
+render();
+</script>
+</html>
