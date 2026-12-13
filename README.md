@@ -2,8 +2,15 @@
 
 **[Open the ISCAS 2027 dashboard ↗](https://yansumm.github.io/iscas-status/)**
 
-Explore papers by track and presentation format in your browser. This unofficial
-demo uses fictional data. Check your conference notification for actual decisions.
+Explore papers by track and presentation format in your browser.
+
+The live dashboard serves the latest published snapshot of accepted records
+(102 papers as of the 2026-12-13 17:47 CST snapshot, covering Tracks 10, 15 and
+16). It is a static file rebuilt from a private scan, so it can lag behind the
+conference system. Always confirm decisions with your official notification.
+
+The `index.html` in this repository is a fictional demo template used by
+`build.py`; the published snapshot lives on the `pages` branch.
 
 If you find this project useful, please give it a ⭐ by clicking **Star** at the
 top right of the [GitHub repository](https://github.com/yansumm/iscas-status).
@@ -40,9 +47,11 @@ distributing it. Snapshots are static and must be rebuilt when data changes.
 
 ## Deploy your own copy with GitHub Pages
 
-For a demo, publish the root of the main branch with GitHub Pages. For a
-reviewed snapshot, put only the approved HTML file, named index.html, at the
-root of a separate Pages branch. Never publish source CSV files.
+This repository publishes the snapshot from the `pages` branch, which contains
+only the built `index.html`. To deploy your own copy: for a demo, publish the
+root of your main branch; for a reviewed snapshot, put only the approved HTML
+file, named `index.html`, at the root of a separate Pages branch. Never publish
+source CSV files.
 
 ## Tests
 
