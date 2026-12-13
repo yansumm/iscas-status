@@ -5,9 +5,10 @@
 Explore papers by track and presentation format in your browser.
 
 The live dashboard serves the latest published snapshot of accepted records
-(102 papers as of the 2026-12-13 17:47 CST snapshot, covering Tracks 10, 15 and
-16). It is a static file rebuilt from a private scan, so it can lag behind the
-conference system. Always confirm decisions with your official notification.
+(102 papers as of the 2026-12-13 snapshot, covering Tracks 10, 15 and 16). The
+snapshot is rebuilt by an hourly monitor and re-published only when the set of
+accepted records changes, so it can lag behind the conference system. Always
+confirm decisions with your official notification.
 
 The `index.html` in this repository is a fictional demo template used by
 `build.py`; the published snapshot lives on the `pages` branch.
