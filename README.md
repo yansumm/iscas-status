@@ -1,14 +1,23 @@
 # ISCAS Status
 
-An unofficial, static viewer for ISCAS 2027 presentation records. Open
-[index.html](index.html) directly. No installation, backend, analytics or external
-assets are required. The default page uses fictional data.
+**[Open the ISCAS 2027 dashboard ↗](https://yansumm.github.io/iscas-status/)**
+
+Explore papers by track and presentation format in your browser. This unofficial
+demo uses fictional data. Check your conference notification for actual decisions.
+
+If you find this project useful, please give it a ⭐ by clicking **Star** at the
+top right of the [GitHub repository](https://github.com/yansumm/iscas-status).
+
+## Using the dashboard
 
 Select a bar or a track, filter Lecture or Poster, and search by partial paper
 ID or exact subtrack (e.g. 12.10). Click the ID heading to reverse the order.
 The chart always summarizes the entire snapshot. Missing records have no
 decision implied. Track names are abbreviated from the
 [conference track list](https://epapers2.org/iscas2027/ESR/reviewer_signup.php).
+
+You can also open [index.html](index.html) locally after downloading the repository.
+No installation or backend is required.
 
 ## Create a snapshot
 
@@ -29,7 +38,7 @@ above and the label are embedded. Each ID must be unique. The HTML contains
 every included record, even when filtered. Review publication rights before
 distributing it. Snapshots are static and must be rebuilt when data changes.
 
-## GitHub Pages
+## Deploy your own copy with GitHub Pages
 
 For a demo, publish the root of the main branch with GitHub Pages. For a
 reviewed snapshot, put only the approved HTML file, named index.html, at the
