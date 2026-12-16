@@ -23,6 +23,15 @@ The chart always summarizes the entire snapshot. Missing records have no
 decision implied. Track names are abbreviated from the
 [conference track list](https://epapers2.org/iscas2027/ESR/reviewer_signup.php).
 
+**Visibility history** compares consecutive published snapshots in UTC+8.
+Each window covers the time between observations. The first snapshot is the
+baseline. Only windows with list changes appear. **New** counts first appearances,
+**Back** counts returning papers, and **Missing** counts papers that left the
+list. **Visible** is the total at the end of the window. A paper can disappear
+and return without increasing **Ever seen**. **Now missing** counts previously
+seen papers absent from the latest snapshot. These observations cannot establish
+withdrawals or changes to official decisions.
+
 You can also open [index.html](index.html) locally after downloading the repository.
 No installation or backend is required.
 
@@ -40,10 +49,19 @@ paper_id,track_id,decision
 python3 build.py example.csv "Example snapshot" ../snapshot.html
 ```
 
-Use a new output filename outside the checkout. Only the three columns shown
+Use a new output filename outside the checkout. By default only the three columns shown
 above and the label are embedded. Each ID must be unique. The HTML contains
 every included record, even when filtered. Review publication rights before
 distributing it. Snapshots are static and must be rebuilt when data changes.
+
+To include aggregate history, use a full local `pages` branch containing
+previously published snapshots from the same dataset. Use dates in UTC+8.
+The history section contains only time windows, track numbers, and counts.
+Only the current list includes individual records.
+
+```sh
+python3 build.py example.csv "Last checked · 2027-01-05 14:00 UTC+8" ../timeline.html --history
+```
 
 ## Deploy your own copy with GitHub Pages
 
