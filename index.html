@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 :root{--ink:var(--foreground,#172739);--dim:var(--muted-foreground,#677587);--line:var(--border,#dfe5eb);--sheet:var(--card,white);--sea:#098677;--blue:#5473da}
 body{margin:0;color:var(--ink);font:14px/1.5 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
-main{max-width:1010px;margin:26px auto}
+main{width:calc(100% - 32px);max-width:1010px;margin:26px auto}
 header,.row,nav,.tools,.brand,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header,.row,nav{justify-content:space-between}
 .brand{font-size:16px;font-weight:750;letter-spacing:-.4px}
@@ -41,8 +41,8 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
 th,td{padding:10px 9px;border-bottom:1px solid var(--line)}
 th{font-size:12px;color:var(--dim);font-weight:550}
 th button{border:0;padding:0;background:transparent}
-td:first-child{font:600 13px var(--font-mono,monospace)}
-td:nth-child(2){width:57%}
+#papers td:first-child{font:600 13px var(--font-mono,monospace)}
+#papers td:nth-child(2){width:57%}
 .tag{font-size:12px;display:inline-block;border-radius:5px;padding:2px 8px;color:#006c60;background:#dff5ef}
 .Poster{color:#324ea4;background:#e9eeff}
 nav,footer{margin-top:14px}
@@ -53,7 +53,49 @@ a{color:inherit}
 .star:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
 @media(max-width:800px){#stamp{order:1;flex-basis:100%;text-align:center}}
 @media(max-width:360px){.star{padding:10px 8px;font-size:12px}.brand{gap:5px;font-size:15px}}
-@media(max-width:600px){main{margin:12px auto}#bars{grid-template-columns:repeat(9,1fr)}.stack{height:56px}section{padding:12px}.tools input{flex-basis:100%}select{max-width:48%;flex:1}td:nth-child(2){width:auto}td,th{padding:9px 4px}.name{display:none}.brand small{display:none}}
+@media(max-width:600px){main{margin:12px auto}#bars{grid-template-columns:repeat(9,1fr)}.stack{height:56px}section{padding:12px}.tools input{flex-basis:100%}select{max-width:48%;flex:1}#papers td:nth-child(2){width:auto}td,th{padding:9px 4px}.name{display:none}.brand small{display:none}}
+[hidden]{display:none!important}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 22px;max-width:610px}
+.metrics div+div{border-left:1px solid var(--line);padding-left:clamp(10px,3vw,30px)}
+.metrics dt{font-size:13px;color:var(--dim);font-weight:550}
+.metrics dd{margin:3px 0 0;font-size:30px;line-height:1.2;font-weight:720;letter-spacing:-1px}
+.metrics div:first-child dd{color:#077566}
+.metrics div:last-child dd{color:#aa521a}
+#history{scroll-margin-top:12px}
+#history h2 small{font-weight:500;margin-left:6px}
+#history .row a,#expand{color:#087467;font-size:13px;font-weight:600}
+#expand{padding:5px 10px}
+#history p{font-size:13px;margin:4px 0 12px}
+#history table{text-align:right}
+#history th:first-child,#history td:first-child{text-align:left;padding-left:0}
+#history td:last-child,#history th:last-child{padding-right:0}
+#history td:last-child{font-weight:650}
+#history thead th{font-size:12px}
+#history td{padding-block:8px}
+#history .day{color:var(--dim);margin-right:8px}
+#history .new{color:#077566;background:#e1f6f1}
+#history .missing{color:#a34512;background:#fff0e2}
+#history .returned{color:#324ea4;background:#e9eeff}
+#history .tag{min-width:38px;text-align:center;font-weight:650}
+#history .zero{color:var(--dim)}
+#history .tail{margin-top:12px}
+@media(max-width:600px){
+ main{width:calc(100% - 24px)}
+ .metrics dt{font-size:12px;line-height:1.3}
+ .metrics dd{font-size:25px}
+ #history .day{display:block;margin:0;font-size:11px}
+ #history table,#history thead th{font-size:11px}
+ #history td,#history th{padding-inline:2px}
+ #history .tag{padding:2px 3px;min-width:23px;font-size:11px}
+ #history p{font-size:12px}
+ #history .tail small{flex-basis:100%}
+}
+@media(max-width:390px){
+ #history h2{font-size:16px}
+ #history .row a{font-size:12px}
+ #history .tag{min-width:19px}
+ #history th,#history td{padding-inline:1px}
+}
 </style>
 <main>
 <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h5l4-12 6 22 5-18 3 8h5"/><circle cx="2" cy="17" r="1"/><circle cx="30" cy="17" r="1"/></svg>ISCAS 2027 <small>Unofficial</small></div><small id="stamp"></small>
@@ -62,11 +104,26 @@ a{color:inherit}
 </header>
 <h1>Paper status</h1>
 <p id="note"></p>
+<dl class="metrics" id="metrics" hidden>
+<div><dt>Visible now</dt><dd id="visible"></dd></div>
+<div><dt>Ever seen</dt><dd id="cumulative"></dd></div>
+<div><dt>Now missing</dt><dd id="missing"></dd></div>
+</dl>
 <section>
-<div class="row"><div><strong id="total"></strong> papers · 17 tracks listed</div><div class="key" id="legend"></div></div>
+<div class="row"><div id="chart-title"><strong id="total"></strong> papers · 17 tracks listed</div><div class="key" id="legend"></div></div>
 <div id="bars" aria-label="Filter by track"></div>
 <small>Choose a track to filter. A dash means no records in this snapshot.</small>
 </section>
+<section id="history" aria-labelledby="history-title" hidden>
+<div class="row"><h2 id="history-title">Visibility history <small>UTC+8</small></h2><a href="#papers">Browse papers ↓</a></div>
+<p id="history-note">Changes between snapshots. “Back” counts papers that reappeared. Missing entries do not confirm withdrawals or rejections.</p>
+<table aria-labelledby="history-title" aria-describedby="history-note">
+<thead><tr><th scope="col">Time window</th><th scope="col">Track</th><th scope="col">New</th><th scope="col">Back</th><th scope="col">Missing</th><th scope="col">Visible</th></tr></thead>
+<tbody id="changes"></tbody>
+</table>
+<div class="row tail"><small id="baseline"></small><button id="expand" aria-controls="changes" aria-expanded="false" hidden></button></div>
+</section>
+<div id="papers">
 <div class="row"><h2 id="count" aria-live="polite"></h2><button id="reset">Reset filters</button></div>
 <div class="tools">
 <input type="search" id="query" aria-label="Search paper ID or subtrack" placeholder="Search paper ID or subtrack">
@@ -75,9 +132,10 @@ a{color:inherit}
 </div>
 <table><thead><tr><th aria-sort="ascending"><button id="sort">Paper ID ↑</button></th><th>Track</th><th>Format</th></tr></thead><tbody></tbody></table>
 <nav><span id="range"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></nav>
-<footer>Missing entries do not imply rejection. Confirm decisions with the conference. · <a href="https://epapers2.org/iscas2027/ESR/reviewer_signup.php">Track list</a></footer>
+</div>
+<footer>Unofficial observations. Confirm decisions with the <a href="https://2027.ieee-iscas.org/submission">conference</a>. · <a href="https://epapers2.org/iscas2027/ESR/reviewer_signup.php">Track list</a></footer>
 </main>
-<script id="dataset" type="application/json">{"label": "Last checked \u00b7 2026-12-16 22:20 UTC+8", "rows": [["1017", "10.2", "Lecture"], ["1033", "17", "Poster"], ["1051", "2.1", "Lecture"], ["1085", "2.1", "Lecture"], ["1125", "10.11", "Lecture"], ["1134", "12.4", "Lecture"], ["1142", "15.3", "Lecture"], ["1150", "2.1", "Lecture"], ["1151", "10.1", "Poster"], ["1181", "15.6", "Lecture"], ["1185", "17", "Poster"], ["1197", "17", "Poster"], ["1208", "2.8", "Lecture"], ["1222", "15.3", "Lecture"], ["1255", "15.1", "Poster"], ["1266", "12.6", "Poster"], ["1269", "10.8", "Poster"], ["1321", "10.4", "Poster"], ["1340", "12.1", "Poster"], ["1350", "15.7", "Lecture"], ["1365", "10.1", "Lecture"], ["1414", "2.4", "Lecture"], ["1415", "2.4", "Lecture"], ["1416", "2.1", "Lecture"], ["1424", "15.7", "Poster"], ["1449", "17", "Poster"], ["1451", "2.4", "Lecture"], ["1468", "10.10", "Poster"], ["1485", "10.10", "Poster"], ["1505", "10.5", "Poster"], ["1509", "10.9", "Poster"], ["1511", "10.10", "Lecture"], ["1525", "12.7", "Poster"], ["1526", "10.9", "Poster"], ["1528", "2.4", "Lecture"], ["1555", "10.3", "Lecture"], ["1585", "12.4", "Poster"], ["1603", "2.4", "Lecture"], ["1626", "2.6", "Lecture"], ["1651", "10.7", "Lecture"], ["1661", "12.6", "Poster"], ["1680", "15.9", "Poster"], ["1684", "12.1", "Lecture"], ["1691", "15.3", "Poster"], ["1705", "15.5", "Poster"], ["1713", "15.7", "Lecture"], ["1725", "12.10", "Poster"], ["1732", "12.14", "Poster"], ["1736", "2.3", "Lecture"], ["1743", "12.5", "Poster"], ["1756", "10.3", "Lecture"], ["1765", "10.2", "Lecture"], ["1766", "10.10", "Lecture"], ["1769", "12.7", "Poster"], ["1776", "2.4", "Lecture"], ["1798", "12.10", "Poster"], ["1806", "12.2", "Poster"], ["1812", "10.3", "Poster"], ["1851", "10.3", "Poster"], ["1891", "17", "Poster"], ["1917", "10.6", "Lecture"], ["1943", "12.16", "Poster"], ["1944", "17", "Poster"], ["1951", "12.16", "Lecture"], ["1984", "17", "Poster"], ["2028", "17", "Poster"], ["2036", "10.8", "Lecture"], ["2050", "10.9", "Poster"], ["2068", "10.8", "Lecture"], ["2094", "10.11", "Poster"], ["2114", "10.10", "Lecture"], ["2126", "10.9", "Poster"], ["2135", "10.6", "Poster"], ["2150", "10.10", "Lecture"], ["2155", "10.5", "Poster"], ["2178", "17", "Poster"], ["2193", "10.4", "Poster"], ["2204", "10.8", "Poster"], ["2216", "2.7", "Lecture"], ["2253", "10.10", "Poster"], ["2254", "2.6", "Lecture"], ["2263", "2.3", "Lecture"], ["2265", "17", "Poster"], ["2284", "15.6", "Lecture"], ["2309", "2.8", "Lecture"], ["2312", "2.3", "Lecture"], ["2327", "10.2", "Lecture"], ["2343", "10.8", "Lecture"], ["2350", "2.8", "Lecture"], ["2383", "17", "Poster"], ["2411", "2.5", "Lecture"], ["2413", "15.3", "Lecture"], ["2424", "12.12", "Poster"], ["2431", "10.6", "Poster"], ["2462", "10.1", "Poster"], ["2477", "15.3", "Lecture"], ["2500", "15.6", "Lecture"], ["2531", "17", "Poster"], ["2538", "15.4", "Lecture"], ["2542", "15.7", "Lecture"], ["2559", "10.9", "Lecture"], ["2568", "17", "Poster"], ["2578", "17", "Poster"], ["2580", "17", "Poster"], ["2599", "2.3", "Lecture"], ["2609", "2.2", "Lecture"], ["2612", "17", "Poster"], ["2619", "2.7", "Lecture"], ["2622", "10.9", "Poster"], ["2623", "10.8", "Poster"], ["2649", "10.5", "Poster"], ["2655", "10.1", "Poster"], ["2661", "17", "Poster"], ["2689", "2.9", "Lecture"], ["2697", "17", "Poster"], ["2710", "10.3", "Lecture"], ["2720", "12.10", "Poster"], ["2731", "17", "Poster"], ["2745", "12.10", "Poster"], ["2748", "12.16", "Poster"], ["2781", "2.7", "Lecture"], ["2782", "2.1", "Lecture"], ["2791", "15.9", "Poster"], ["2797", "12.2", "Poster"], ["2801", "10.5", "Lecture"], ["2813", "10.12", "Lecture"], ["2819", "10.3", "Poster"], ["2840", "17", "Poster"], ["2849", "10.10", "Poster"], ["2864", "15.9", "Poster"], ["2905", "12.9", "Poster"], ["2923", "10.11", "Lecture"], ["2935", "15.7", "Lecture"], ["2937", "2.9", "Lecture"], ["2941", "12.8", "Poster"], ["2948", "2.1", "Lecture"], ["2950", "10.10", "Lecture"], ["2974", "17", "Poster"], ["2977", "10.5", "Poster"], ["2993", "17", "Poster"], ["3012", "2.3", "Lecture"], ["3017", "12.9", "Poster"], ["3018", "10.10", "Lecture"], ["3034", "10.6", "Poster"], ["3035", "10.4", "Poster"], ["3056", "16.11", "Lecture"], ["3062", "12.12", "Poster"], ["3072", "16.11", "Lecture"], ["3078", "16.11", "Lecture"], ["3081", "2.7", "Lecture"], ["3086", "17", "Poster"], ["3091", "17", "Poster"], ["3120", "15.1", "Poster"], ["3155", "16.12", "Lecture"], ["3157", "15.6", "Lecture"], ["3164", "12.9", "Poster"], ["3182", "17", "Poster"], ["3186", "17", "Poster"], ["3216", "12.9", "Poster"], ["3239", "10.6", "Poster"], ["3263", "10.8", "Poster"], ["3307", "12.7", "Lecture"], ["3308", "16.11", "Lecture"], ["3314", "10.10", "Poster"], ["3323", "10.8", "Poster"], ["3328", "15.7", "Poster"], ["3348", "10.10", "Lecture"], ["3350", "2.4", "Lecture"], ["3352", "15.1", "Poster"], ["3364", "12.10", "Poster"], ["3371", "12.9", "Poster"], ["3391", "12.9", "Poster"], ["3395", "15.3", "Poster"], ["3411", "10.12", "Poster"], ["3431", "10.6", "Lecture"], ["3448", "12.2", "Lecture"], ["3450", "2.8", "Lecture"], ["3451", "12.16", "Poster"], ["3461", "17", "Poster"], ["3465", "10.1", "Poster"], ["3468", "15.2", "Poster"], ["3505", "10.4", "Lecture"], ["3509", "12.10", "Poster"], ["3525", "10.10", "Poster"], ["3530", "10.6", "Poster"], ["3544", "10.10", "Poster"], ["3560", "2.6", "Lecture"], ["3577", "12.2", "Poster"], ["3590", "17", "Poster"], ["3596", "10.8", "Lecture"], ["3597", "15.3", "Poster"], ["3606", "2.7", "Lecture"], ["3652", "10.10", "Poster"], ["3658", "15.7", "Lecture"], ["3667", "2.8", "Lecture"], ["3675", "16.11", "Lecture"], ["3683", "10.10", "Poster"], ["3707", "10.10", "Poster"], ["3771", "12.9", "Poster"], ["3774", "17", "Poster"], ["3793", "12.9", "Poster"], ["3805", "10.11", "Lecture"], ["3828", "12.11", "Poster"], ["3834", "10.1", "Poster"], ["3837", "12.9", "Poster"], ["3851", "12.12", "Poster"], ["3868", "15.9", "Poster"], ["3881", "10.9", "Poster"], ["3885", "10.8", "Lecture"], ["3894", "15.4", "Lecture"], ["3897", "10.8", "Poster"], ["3898", "15.1", "Poster"], ["3901", "2.4", "Lecture"], ["3907", "10.8", "Lecture"], ["3908", "10.1", "Lecture"], ["3934", "10.5", "Poster"], ["3960", "2.4", "Lecture"], ["3968", "15.6", "Poster"], ["3972", "10.12", "Lecture"], ["3983", "12.5", "Poster"], ["3986", "10.8", "Poster"], ["4003", "15.2", "Poster"], ["4007", "15.2", "Poster"], ["4008", "12.16", "Poster"], ["4015", "12.17", "Poster"], ["4019", "17", "Poster"], ["4022", "10.10", "Lecture"], ["4025", "10.1", "Poster"], ["4046", "15.8", "Poster"], ["4048", "10.1", "Poster"], ["4059", "10.1", "Lecture"], ["4062", "2.3", "Lecture"], ["4093", "10.1", "Lecture"], ["4107", "10.10", "Poster"], ["4152", "2.8", "Lecture"], ["4164", "2.7", "Lecture"], ["4192", "10.8", "Poster"], ["4197", "2.4", "Lecture"], ["4201", "15.6", "Poster"], ["4225", "12.16", "Poster"]]}</script>
+<script id="dataset" type="application/json">{"label": "Last checked \u00b7 2026-12-16 22:20 UTC+8", "rows": [["1017", "10.2", "Lecture"], ["1033", "17", "Poster"], ["1051", "2.1", "Lecture"], ["1085", "2.1", "Lecture"], ["1125", "10.11", "Lecture"], ["1134", "12.4", "Lecture"], ["1142", "15.3", "Lecture"], ["1150", "2.1", "Lecture"], ["1151", "10.1", "Poster"], ["1181", "15.6", "Lecture"], ["1185", "17", "Poster"], ["1197", "17", "Poster"], ["1208", "2.8", "Lecture"], ["1222", "15.3", "Lecture"], ["1255", "15.1", "Poster"], ["1266", "12.6", "Poster"], ["1269", "10.8", "Poster"], ["1321", "10.4", "Poster"], ["1340", "12.1", "Poster"], ["1350", "15.7", "Lecture"], ["1365", "10.1", "Lecture"], ["1414", "2.4", "Lecture"], ["1415", "2.4", "Lecture"], ["1416", "2.1", "Lecture"], ["1424", "15.7", "Poster"], ["1449", "17", "Poster"], ["1451", "2.4", "Lecture"], ["1468", "10.10", "Poster"], ["1485", "10.10", "Poster"], ["1505", "10.5", "Poster"], ["1509", "10.9", "Poster"], ["1511", "10.10", "Lecture"], ["1525", "12.7", "Poster"], ["1526", "10.9", "Poster"], ["1528", "2.4", "Lecture"], ["1555", "10.3", "Lecture"], ["1585", "12.4", "Poster"], ["1603", "2.4", "Lecture"], ["1626", "2.6", "Lecture"], ["1651", "10.7", "Lecture"], ["1661", "12.6", "Poster"], ["1680", "15.9", "Poster"], ["1684", "12.1", "Lecture"], ["1691", "15.3", "Poster"], ["1705", "15.5", "Poster"], ["1713", "15.7", "Lecture"], ["1725", "12.10", "Poster"], ["1732", "12.14", "Poster"], ["1736", "2.3", "Lecture"], ["1743", "12.5", "Poster"], ["1756", "10.3", "Lecture"], ["1765", "10.2", "Lecture"], ["1766", "10.10", "Lecture"], ["1769", "12.7", "Poster"], ["1776", "2.4", "Lecture"], ["1798", "12.10", "Poster"], ["1806", "12.2", "Poster"], ["1812", "10.3", "Poster"], ["1851", "10.3", "Poster"], ["1891", "17", "Poster"], ["1917", "10.6", "Lecture"], ["1943", "12.16", "Poster"], ["1944", "17", "Poster"], ["1951", "12.16", "Lecture"], ["1984", "17", "Poster"], ["2028", "17", "Poster"], ["2036", "10.8", "Lecture"], ["2050", "10.9", "Poster"], ["2068", "10.8", "Lecture"], ["2094", "10.11", "Poster"], ["2114", "10.10", "Lecture"], ["2126", "10.9", "Poster"], ["2135", "10.6", "Poster"], ["2150", "10.10", "Lecture"], ["2155", "10.5", "Poster"], ["2178", "17", "Poster"], ["2193", "10.4", "Poster"], ["2204", "10.8", "Poster"], ["2216", "2.7", "Lecture"], ["2253", "10.10", "Poster"], ["2254", "2.6", "Lecture"], ["2263", "2.3", "Lecture"], ["2265", "17", "Poster"], ["2284", "15.6", "Lecture"], ["2309", "2.8", "Lecture"], ["2312", "2.3", "Lecture"], ["2327", "10.2", "Lecture"], ["2343", "10.8", "Lecture"], ["2350", "2.8", "Lecture"], ["2383", "17", "Poster"], ["2411", "2.5", "Lecture"], ["2413", "15.3", "Lecture"], ["2424", "12.12", "Poster"], ["2431", "10.6", "Poster"], ["2462", "10.1", "Poster"], ["2477", "15.3", "Lecture"], ["2500", "15.6", "Lecture"], ["2531", "17", "Poster"], ["2538", "15.4", "Lecture"], ["2542", "15.7", "Lecture"], ["2559", "10.9", "Lecture"], ["2568", "17", "Poster"], ["2578", "17", "Poster"], ["2580", "17", "Poster"], ["2599", "2.3", "Lecture"], ["2609", "2.2", "Lecture"], ["2612", "17", "Poster"], ["2619", "2.7", "Lecture"], ["2622", "10.9", "Poster"], ["2623", "10.8", "Poster"], ["2649", "10.5", "Poster"], ["2655", "10.1", "Poster"], ["2661", "17", "Poster"], ["2689", "2.9", "Lecture"], ["2697", "17", "Poster"], ["2710", "10.3", "Lecture"], ["2720", "12.10", "Poster"], ["2731", "17", "Poster"], ["2745", "12.10", "Poster"], ["2748", "12.16", "Poster"], ["2781", "2.7", "Lecture"], ["2782", "2.1", "Lecture"], ["2791", "15.9", "Poster"], ["2797", "12.2", "Poster"], ["2801", "10.5", "Lecture"], ["2813", "10.12", "Lecture"], ["2819", "10.3", "Poster"], ["2840", "17", "Poster"], ["2849", "10.10", "Poster"], ["2864", "15.9", "Poster"], ["2905", "12.9", "Poster"], ["2923", "10.11", "Lecture"], ["2935", "15.7", "Lecture"], ["2937", "2.9", "Lecture"], ["2941", "12.8", "Poster"], ["2948", "2.1", "Lecture"], ["2950", "10.10", "Lecture"], ["2974", "17", "Poster"], ["2977", "10.5", "Poster"], ["2993", "17", "Poster"], ["3012", "2.3", "Lecture"], ["3017", "12.9", "Poster"], ["3018", "10.10", "Lecture"], ["3034", "10.6", "Poster"], ["3035", "10.4", "Poster"], ["3056", "16.11", "Lecture"], ["3062", "12.12", "Poster"], ["3072", "16.11", "Lecture"], ["3078", "16.11", "Lecture"], ["3081", "2.7", "Lecture"], ["3086", "17", "Poster"], ["3091", "17", "Poster"], ["3120", "15.1", "Poster"], ["3155", "16.12", "Lecture"], ["3157", "15.6", "Lecture"], ["3164", "12.9", "Poster"], ["3182", "17", "Poster"], ["3186", "17", "Poster"], ["3216", "12.9", "Poster"], ["3239", "10.6", "Poster"], ["3263", "10.8", "Poster"], ["3307", "12.7", "Lecture"], ["3308", "16.11", "Lecture"], ["3314", "10.10", "Poster"], ["3323", "10.8", "Poster"], ["3328", "15.7", "Poster"], ["3348", "10.10", "Lecture"], ["3350", "2.4", "Lecture"], ["3352", "15.1", "Poster"], ["3364", "12.10", "Poster"], ["3371", "12.9", "Poster"], ["3391", "12.9", "Poster"], ["3395", "15.3", "Poster"], ["3411", "10.12", "Poster"], ["3431", "10.6", "Lecture"], ["3448", "12.2", "Lecture"], ["3450", "2.8", "Lecture"], ["3451", "12.16", "Poster"], ["3461", "17", "Poster"], ["3465", "10.1", "Poster"], ["3468", "15.2", "Poster"], ["3505", "10.4", "Lecture"], ["3509", "12.10", "Poster"], ["3525", "10.10", "Poster"], ["3530", "10.6", "Poster"], ["3544", "10.10", "Poster"], ["3560", "2.6", "Lecture"], ["3577", "12.2", "Poster"], ["3590", "17", "Poster"], ["3596", "10.8", "Lecture"], ["3597", "15.3", "Poster"], ["3606", "2.7", "Lecture"], ["3652", "10.10", "Poster"], ["3658", "15.7", "Lecture"], ["3667", "2.8", "Lecture"], ["3675", "16.11", "Lecture"], ["3683", "10.10", "Poster"], ["3707", "10.10", "Poster"], ["3771", "12.9", "Poster"], ["3774", "17", "Poster"], ["3793", "12.9", "Poster"], ["3805", "10.11", "Lecture"], ["3828", "12.11", "Poster"], ["3834", "10.1", "Poster"], ["3837", "12.9", "Poster"], ["3851", "12.12", "Poster"], ["3868", "15.9", "Poster"], ["3881", "10.9", "Poster"], ["3885", "10.8", "Lecture"], ["3894", "15.4", "Lecture"], ["3897", "10.8", "Poster"], ["3898", "15.1", "Poster"], ["3901", "2.4", "Lecture"], ["3907", "10.8", "Lecture"], ["3908", "10.1", "Lecture"], ["3934", "10.5", "Poster"], ["3960", "2.4", "Lecture"], ["3968", "15.6", "Poster"], ["3972", "10.12", "Lecture"], ["3983", "12.5", "Poster"], ["3986", "10.8", "Poster"], ["4003", "15.2", "Poster"], ["4007", "15.2", "Poster"], ["4008", "12.16", "Poster"], ["4015", "12.17", "Poster"], ["4019", "17", "Poster"], ["4022", "10.10", "Lecture"], ["4025", "10.1", "Poster"], ["4046", "15.8", "Poster"], ["4048", "10.1", "Poster"], ["4059", "10.1", "Lecture"], ["4062", "2.3", "Lecture"], ["4093", "10.1", "Lecture"], ["4107", "10.10", "Poster"], ["4152", "2.8", "Lecture"], ["4164", "2.7", "Lecture"], ["4192", "10.8", "Poster"], ["4197", "2.4", "Lecture"], ["4201", "15.6", "Poster"], ["4225", "12.16", "Poster"]], "history": {"baseline": {"at": "2026-12-13T17:47", "visible": 102}, "cumulative": 244, "events": [{"start": "2026-12-16T17:21", "end": "2026-12-16T18:20", "new": 1, "returned": 0, "missing": 0, "visible": 240, "tracks": [15]}, {"start": "2026-12-16T16:21", "end": "2026-12-16T17:21", "new": 3, "returned": 0, "missing": 0, "visible": 239, "tracks": [15]}, {"start": "2026-12-16T12:24", "end": "2026-12-16T14:24", "new": 1, "returned": 0, "missing": 1, "visible": 236, "tracks": [12]}, {"start": "2026-12-16T11:22", "end": "2026-12-16T12:24", "new": 26, "returned": 0, "missing": 3, "visible": 236, "tracks": [12]}, {"start": "2026-12-16T10:21", "end": "2026-12-16T11:22", "new": 20, "returned": 0, "missing": 0, "visible": 213, "tracks": [12]}, {"start": "2026-12-16T09:20", "end": "2026-12-16T10:21", "new": 7, "returned": 0, "missing": 0, "visible": 193, "tracks": [10]}, {"start": "2026-12-15T17:20", "end": "2026-12-15T18:22", "new": 30, "returned": 0, "missing": 0, "visible": 186, "tracks": [17]}, {"start": "2026-12-14T20:15", "end": "2026-12-14T21:15", "new": 1, "returned": 0, "missing": 0, "visible": 156, "tracks": [10]}, {"start": "2026-12-13T22:15", "end": "2026-12-14T20:15", "new": 12, "returned": 0, "missing": 0, "visible": 155, "tracks": [10]}, {"start": "2026-12-13T17:51", "end": "2026-12-13T22:15", "new": 41, "returned": 0, "missing": 0, "visible": 143, "tracks": [2]}]}}</script>
 <script>
 const names=['Analog & Mixed Signal','Digital Integrated Circuits','Communications','Power & Energy','Beyond CMOS','Biomedical','Sensory Circuits','Neural Networks & Neuromorphic Engineering','Nonlinear Circuits','Digital Signal Processing','Visual Signal Processing','Multimedia Systems','CAS Education & Outreach','Machine Learning','CNN-MAC','Special Sessions','Live Demonstrations'];
 const $=s=>document.querySelector(s);
@@ -94,6 +152,56 @@ const rows=snapshot?snapshot.rows:demo();
 $('#stamp').textContent=snapshot?snapshot.label:'Demo data';
 $('#note').textContent=snapshot?'Recorded presentation formats by track.':'Illustrative IDs and counts only. No actual decisions are shown.';
 $('#total').textContent=rows.length;
+function showHistory({baseline,cumulative,events}){
+  $('#metrics').hidden=$('#history').hidden=false;
+  const heading=document.createElement('h2');
+  heading.textContent='Papers by track';
+  $('#chart-title').replaceChildren(heading);
+  $('#visible').textContent=rows.length;
+  $('#cumulative').textContent=cumulative;
+  $('#missing').textContent=cumulative-rows.length;
+  $('#note').textContent='Unofficial observations since '+baseline.at.slice(0,10)+'. Ever seen counts distinct paper IDs.';
+  $('#baseline').textContent='First snapshot · '+baseline.at.replace('T',' ')+' · '+baseline.visible+' visible';
+  const body=$('#changes'), toggle=$('#expand'), limit=4;
+  if(!events.length){
+    $('#history table').hidden=true;
+    $('#history-note').textContent='No changes since the first published snapshot.';
+    return;
+  }
+  const dateFormat=new Intl.DateTimeFormat('en',{month:'short',day:'numeric',timeZone:'UTC'});
+  const shortDate=stamp=>dateFormat.format(new Date(stamp.slice(0,10)));
+  function renderChanges(expanded){
+    body.replaceChildren();
+    for(const event of expanded?events:events.slice(0,limit)){
+      const row=body.insertRow(), time=row.insertCell();
+      const day=document.createElement('span');
+      day.className='day';
+      const start=event.start,end=event.end;
+      day.textContent=shortDate(start);
+      time.append(day,start.slice(11)+'–');
+      if(start.slice(0,10)!==end.slice(0,10)){
+        const next=day.cloneNode();
+        next.textContent=shortDate(end);
+        time.append(next);
+      }
+      time.append(end.slice(11));
+      row.insertCell().textContent=event.tracks.join(', ');
+      for(const key of ['new','returned','missing']){
+        const n=event[key], tag=document.createElement('span');
+        tag.className=n?'tag '+key:'zero';
+        tag.textContent=n?(key==='missing'?'−':'+')+n:'0';
+        row.insertCell().append(tag);
+      }
+      row.insertCell().textContent=event.visible;
+    }
+    toggle.hidden=events.length<=limit;
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.textContent=expanded?'Show latest '+limit:'Show all '+events.length+' changes';
+  }
+  toggle.onclick=()=>renderChanges(toggle.getAttribute('aria-expanded')==='false');
+  renderChanges(false);
+}
+if(snapshot?.history) showHistory(snapshot.history);
 const groups=names.map((name,i)=>{
   track.add(new Option('Track '+(i+1)+' · '+name,i+1));
   const items=rows.filter(r=>parseInt(r[1])===i+1);
@@ -121,7 +229,7 @@ function render(){
   [...$('#bars').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(Number(track.value)===i+1)));
   const n=filtered.length,start=page*size;
   $('#count').textContent=n+(n===1?' paper':' papers')+(track.value?' · Track '+track.value:'');
-  const body=$('tbody');
+  const body=$('#papers tbody');
   body.replaceChildren();
   for(const [id,t,f] of filtered.slice(start,start+size)){
     const row=body.insertRow();
